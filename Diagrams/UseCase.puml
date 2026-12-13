@@ -1,0 +1,56 @@
+
+@startuml
+left to right direction
+title UniServe - Updated Use Case Diagram
+
+actor Student
+actor "Student Affairs Staff" as Staff
+actor Admin
+
+rectangle "UniServe System" {
+
+  usecase "Register using Student Code" as UC1
+  usecase "Login" as UC2
+  usecase "Logout" as UC3
+
+  usecase "Browse Services" as UC4
+  usecase "Submit Service Request" as UC5
+  usecase "View My Requests" as UC6
+  usecase "Track Request Status" as UC7
+  usecase "View Notifications" as UC8
+
+  usecase "View Assigned Requests" as UC9
+  usecase "Update Request Status" as UC10
+  usecase "Add Comments" as UC11
+
+  usecase "View Dashboard" as UC12
+  usecase "Manage Users" as UC13
+  usecase "Manage Services" as UC14
+  usecase "View All Requests" as UC15
+  usecase "Assign Requests to Staff" as UC16
+}
+
+Student --> UC1
+Student --> UC2
+Student --> UC3
+Student --> UC4
+Student --> UC5
+Student --> UC6
+Student --> UC7
+Student --> UC8
+
+Staff --> UC2
+Staff --> UC3
+Staff --> UC9
+Staff --> UC10
+Staff --> UC11
+
+Admin --> UC2
+Admin --> UC3
+Admin --> UC12
+Admin --> UC13
+Admin --> UC14
+Admin --> UC15
+Admin --> UC16
+
+@enduml

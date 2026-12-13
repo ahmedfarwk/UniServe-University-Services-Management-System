@@ -1,0 +1,112 @@
+
+@startuml
+title UniServe - Updated Class Diagram
+skinparam classAttributeIconSize 0
+
+abstract class User {
+  - userId: int
+  - fullName: String
+  - password: String
+  - isActive: Boolean
+  + login()
+  + logout()
+}
+
+class Student {
+  - studentCode: String
+  + register()
+  + browseServices()
+  + submitRequest()
+  + viewMyRequests()
+  + trackRequest()
+  + viewNotifications()
+}
+
+class Staff {
+  - employeeId: String
+  + viewAssignedRequests()
+  + updateRequestStatus()
+  + addComment()
+}
+
+class Admin {
+  + manageUsers()
+  + manageServices()
+  + manageRequests()
+  + assignRequest()
+}
+
+class Department {
+  - departmentId: int
+  - name: String
+}
+
+class ServiceCategory {
+  - categoryId: int
+  - name: String
+}
+
+class Service {
+  - serviceId: int
+  - name: String
+  - description: String
+  - isActive: Boolean
+}
+
+class ServiceRequest {
+  - requestId: int
+  - title: String
+  - description: String
+  - status: RequestStatus
+  - createdAt: DateTime
+  + createRequest()
+  + updateStatus()
+}
+
+class Comment {
+  - commentId: int
+  - content: String
+  - createdAt: DateTime
+}
+
+class RequestStatusHistory {
+  - historyId: int
+  - oldStatus: RequestStatus
+  - newStatus: RequestStatus
+  - changedAt: DateTime
+}
+
+class Notification {
+  - notificationId: int
+  - message: String
+  - isRead: Boolean
+  - createdAt: DateTime
+  + markAsRead()
+}
+
+enum RequestStatus {
+  Pending
+  InProgress
+  Completed
+  Rejected
+}
+
+User <|-- Student
+User <|-- Staff
+User <|-- Admin
+
+Department "1" -- "0..*" Staff
+Department "1" -- "0..*" ServiceCategory
+ServiceCategory "1" -- "0..*" Service
+
+Student "1" -- "0..*" ServiceRequest : submits
+Service "1" -- "0..*" ServiceRequest
+Staff "0..1" -- "0..*" ServiceRequest : assigned to
+
+ServiceRequest "1" *-- "0..*" Comment
+ServiceRequest "1" *-- "0..*" RequestStatusHistory
+
+User "1" -- "0..*" Comment : writes
+User "1" -- "0..*" Notification : receives
+
+@enduml
