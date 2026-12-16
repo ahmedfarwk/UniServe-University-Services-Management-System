@@ -1,0 +1,16 @@
+# Keep source files LF so Prettier checks pass on Windows checkouts
+*.ts text eol=lf
+*.tsx text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.prisma text eol=lf
+*.ps1 text eol=crlf
+.husky/* text eol=lf
+# Prisma checksums migration files: keep them byte-identical on every checkout
+*.sql text eol=lf
+*.toml text eol=lf
+# Third-party data files: keep them byte-identical to the downloaded originals
+src/lib/auth/data/*.txt text eol=lf
