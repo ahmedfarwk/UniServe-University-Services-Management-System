@@ -1,0 +1,7 @@
+{
+  "*.{ts,tsx,mjs,js}": [
+    "node node_modules/eslint/bin/eslint.js --fix",
+    "node node_modules/prettier/bin/prettier.cjs --ignore-unknown --write"
+  ],
+  "*.{json,css,md,yml,yaml}": "node node_modules/prettier/bin/prettier.cjs --ignore-unknown --write"
+}

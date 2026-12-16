@@ -1,15 +1,19 @@
 
 @startuml
-title UniServe - Updated Class Diagram
+title UniServe - Class Diagram (v1.2)
 skinparam classAttributeIconSize 0
 
 abstract class User {
-  - userId: int
+  - userId: String
   - fullName: String
-  - password: String
+  - passwordHash: String
+  - mustChangePassword: Boolean
+  - role: Role
   - isActive: Boolean
+  - createdAt: DateTime
   + login()
   + logout()
+  + changePassword()
 }
 
 class Student {
@@ -19,21 +23,44 @@ class Student {
   + submitRequest()
   + viewMyRequests()
   + trackRequest()
+  + addComment()
   + viewNotifications()
 }
 
 class Staff {
+  - username: String
   - employeeId: String
+  + viewDepartmentQueue()
   + viewAssignedRequests()
   + updateRequestStatus()
   + addComment()
 }
 
 class Admin {
+  - username: String
+  + viewDashboard()
   + manageUsers()
+  + resetPassword()
+  + clearLockout()
   + manageServices()
   + manageRequests()
   + assignRequest()
+  + updateRequestStatus()
+  + addComment()
+}
+
+class StudentRecord {
+  - studentCode: String
+  - fullName: String
+  - isActive: Boolean
+  + isRegistrable(): Boolean
+}
+
+class Session {
+  - id: String {SHA-256 of token}
+  - expiresAt: DateTime
+  - createdAt: DateTime
+  + revoke()
 }
 
 class Department {
@@ -50,17 +77,23 @@ class Service {
   - serviceId: int
   - name: String
   - description: String
+  - requiresLocation: Boolean
   - isActive: Boolean
 }
 
 class ServiceRequest {
   - requestId: int
+  - requestNumber: String
   - title: String
   - description: String
+  - location: String [0..1]
   - status: RequestStatus
+  - rejectionReason: String [0..1]
   - createdAt: DateTime
+  - updatedAt: DateTime
   + createRequest()
   + updateStatus()
+  + assignTo(staff: Staff)
 }
 
 class Comment {
@@ -71,8 +104,11 @@ class Comment {
 
 class RequestStatusHistory {
   - historyId: int
-  - oldStatus: RequestStatus
-  - newStatus: RequestStatus
+  - kind: HistoryKind
+  - oldStatus: RequestStatus [0..1]
+  - newStatus: RequestStatus [0..1]
+  - assignedTo: Staff [0..1]
+  - note: String [0..1]
   - changedAt: DateTime
 }
 
@@ -84,6 +120,13 @@ class Notification {
   + markAsRead()
 }
 
+enum HistoryKind {
+  Created
+  StatusChanged
+  Assigned
+  Unassigned
+}
+
 enum RequestStatus {
   Pending
   InProgress
@@ -91,12 +134,28 @@ enum RequestStatus {
   Rejected
 }
 
+enum Role {
+  Student
+  Staff
+  Admin
+}
+
+note bottom of RequestStatus
+  Allowed changes:
+  Pending -> InProgress
+  Pending -> Rejected (reason required)
+  InProgress -> Completed
+  InProgress -> Rejected (reason required)
+  Completed and Rejected are final.
+end note
+
 User <|-- Student
 User <|-- Staff
 User <|-- Admin
 
-Department "1" -- "0..*" Staff
-Department "1" -- "0..*" ServiceCategory
+Student "0..1" -- "1" StudentRecord : verified by
+Department "1" -- "0..*" Staff : employs
+Department "1" -- "1..*" ServiceCategory : handles
 ServiceCategory "1" -- "0..*" Service
 
 Student "1" -- "0..*" ServiceRequest : submits
@@ -107,6 +166,14 @@ ServiceRequest "1" *-- "0..*" Comment
 ServiceRequest "1" *-- "0..*" RequestStatusHistory
 
 User "1" -- "0..*" Comment : writes
+User "1" -- "0..*" RequestStatusHistory : changes
 User "1" -- "0..*" Notification : receives
+User "1" *-- "0..*" Session : signs in with
+ServiceRequest "1" -- "0..*" Notification : about
+
+note right of RequestStatusHistory
+  Each row is a status change
+  or an assignment change.
+end note
 
 @enduml
