@@ -1,0 +1,140 @@
+{
+  "label": "before",
+  "idle": {
+    "workingSetMB": 144,
+    "cpuSeconds": 0.8
+  },
+  "student": {
+    "signInMs": 620,
+    "pages": [
+      {
+        "path": "/home",
+        "firstMs": 332,
+        "medianMs": 355,
+        "ttfbMs": 21,
+        "jsKB": 224
+      },
+      {
+        "path": "/services",
+        "firstMs": 350,
+        "medianMs": 80,
+        "ttfbMs": 22,
+        "jsKB": 252
+      },
+      {
+        "path": "/requests",
+        "firstMs": 64,
+        "medianMs": 62,
+        "ttfbMs": 15,
+        "jsKB": 236
+      },
+      {
+        "path": "/notifications",
+        "firstMs": 338,
+        "medianMs": 53,
+        "ttfbMs": 13,
+        "jsKB": 249
+      },
+      {
+        "path": "/requests/REQ-2026-000019",
+        "firstMs": 80,
+        "medianMs": 62,
+        "ttfbMs": 18,
+        "jsKB": 250
+      }
+    ],
+    "navigation": {
+      "Services": 99,
+      "My requests": 68,
+      "Notifications": 60,
+      "Home": 55
+    }
+  },
+  "staff": {
+    "signInMs": 425,
+    "pages": [
+      {
+        "path": "/queue",
+        "firstMs": 65,
+        "medianMs": 57,
+        "ttfbMs": 14,
+        "jsKB": 250
+      },
+      {
+        "path": "/queue?tab=mine",
+        "firstMs": 50,
+        "medianMs": 57,
+        "ttfbMs": 16,
+        "jsKB": 392
+      },
+      {
+        "path": "/notifications",
+        "firstMs": 49,
+        "medianMs": 50,
+        "ttfbMs": 12,
+        "jsKB": 397
+      }
+    ],
+    "navigation": {
+      "Notifications": 95,
+      "Queue": 58
+    }
+  },
+  "admin": {
+    "signInMs": 408,
+    "pages": [
+      {
+        "path": "/admin",
+        "firstMs": 349,
+        "medianMs": 348,
+        "ttfbMs": 12,
+        "jsKB": 229
+      },
+      {
+        "path": "/admin/requests",
+        "firstMs": 97,
+        "medianMs": 334,
+        "ttfbMs": 9,
+        "jsKB": 251
+      },
+      {
+        "path": "/admin/requests?status=all&q=printer",
+        "firstMs": 335,
+        "medianMs": 54,
+        "ttfbMs": 7,
+        "jsKB": 251
+      },
+      {
+        "path": "/admin/requests?status=all&sort=updated&page=2",
+        "firstMs": 342,
+        "medianMs": 347,
+        "ttfbMs": 8,
+        "jsKB": 251
+      },
+      {
+        "path": "/admin/users",
+        "firstMs": 332,
+        "medianMs": 341,
+        "ttfbMs": 8,
+        "jsKB": 250
+      },
+      {
+        "path": "/admin/services",
+        "firstMs": 66,
+        "medianMs": 340,
+        "ttfbMs": 8,
+        "jsKB": 250
+      }
+    ],
+    "navigation": {
+      "All requests": 109,
+      "Services": 61,
+      "Users": 60,
+      "Overview": 373
+    }
+  },
+  "afterRun": {
+    "workingSetMB": 261,
+    "cpuSeconds": 8.2
+  }
+}

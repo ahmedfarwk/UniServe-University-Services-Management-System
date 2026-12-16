@@ -1,0 +1,16 @@
+# Preserved project documents: never reformat
+System Information/
+Diagrams/
+docs/
+GLOSSARY.md
+CLAUDE.md
+README.md
+
+# Generated and dependency output
+node_modules/
+.next/
+src/generated/
+package-lock.json
+playwright-report/
+test-results/
+coverage/
