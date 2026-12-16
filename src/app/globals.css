@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * UniServe design tokens (docs/design/design-system.md).
+ * Campus wayfinding: petrol sign panels, a signal-yellow "you are here"
+ * marker used only on petrol, and colour reserved for request status.
+ */
+
+@theme inline {
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-atkinson-mono), ui-monospace, monospace;
+  --font-heading: var(--font-sans);
+
+  /* shadcn roles, mapped to UniServe tokens */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--petrol-700);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--petrol-50);
+  --color-secondary-foreground: var(--petrol-800);
+  --color-muted: var(--paper);
+  --color-muted-foreground: var(--ink-muted);
+  --color-accent: var(--petrol-50);
+  --color-accent-foreground: var(--petrol-800);
+  --color-destructive: var(--danger);
+  --color-border: var(--line);
+  --color-input: var(--control-line);
+  --color-ring: var(--petrol-700);
+
+  /* UniServe palette */
+  --color-petrol-950: var(--petrol-950);
+  --color-petrol-900: var(--petrol-900);
+  --color-petrol-800: var(--petrol-800);
+  --color-petrol-700: var(--petrol-700);
+  --color-petrol-100: var(--petrol-100);
+  --color-petrol-50: var(--petrol-50);
+  --color-signal: var(--signal);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-on-petrol: var(--ink-on-petrol);
+  --color-ink-on-petrol-muted: var(--ink-on-petrol-muted);
+  --color-line: var(--line);
+  --color-control-line: var(--control-line);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-completed-line: var(--status-completed-line);
+  --color-rejected-line: var(--status-rejected-line);
+
+  --color-pending: var(--status-pending);
+  --color-pending-ink: var(--status-pending-ink);
+  --color-pending-tint: var(--status-pending-tint);
+  --color-progress: var(--status-progress);
+  --color-progress-ink: var(--status-progress-ink);
+  --color-progress-tint: var(--status-progress-tint);
+  --color-completed: var(--status-completed);
+  --color-completed-ink: var(--status-completed-ink);
+  --color-completed-tint: var(--status-completed-tint);
+  --color-rejected: var(--status-rejected);
+  --color-rejected-ink: var(--status-rejected-ink);
+  --color-rejected-tint: var(--status-rejected-tint);
+
+  --color-series-submitted: var(--series-submitted);
+  --color-series-completed: var(--series-completed);
+
+  /* Type scale: major third (1.25) from 16px; micro is for count pills only */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1rem;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.125rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.375rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-section: 1.25rem;
+  --text-section--line-height: 1.75rem;
+  --text-title: 1.5625rem;
+  --text-title--line-height: 2rem;
+  --text-title-lg: 1.9375rem;
+  --text-title-lg--line-height: 2.375rem;
+  --text-display: 2.4375rem;
+  --text-display--line-height: 2.875rem;
+
+  /* Radius follows hierarchy */
+  --radius-control: 6px;
+  --radius-button: 10px;
+  --radius-panel: 14px;
+  --radius-feature: 20px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+
+  --shadow-float: 0 1px 2px rgb(11 48 51 / 0.08), 0 12px 32px -8px rgb(11 48 51 / 0.22);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --petrol-950: #072325;
+  --petrol-900: #0b3033;
+  --petrol-800: #0d3f42;
+  --petrol-700: #0f4c50;
+  --petrol-100: #cfe2e0;
+  --petrol-50: #e8f1f0;
+  --signal: #f5c518;
+
+  --paper: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #152224;
+  --ink-muted: #506365;
+  --ink-on-petrol: #ffffff;
+  --ink-on-petrol-muted: #b9cccb;
+  --line: #d9e1e0;
+  --control-line: #6b7f80;
+  --danger: #b42318;
+  --danger-strong: #6e1822;
+
+  --status-pending: #c27c0e;
+  --status-pending-ink: #7a4600;
+  --status-pending-tint: #fcf1de;
+  --status-progress: #2f6fc6;
+  --status-progress-ink: #1d4b8f;
+  --status-progress-tint: #e6effa;
+  --status-completed: #3fa66b;
+  --status-completed-ink: #1c6b3e;
+  --status-completed-tint: #e4f3ea;
+  --status-completed-line: #bfe3cc;
+  --status-rejected: #9e2b36;
+  --status-rejected-ink: #8a1f2b;
+  --status-rejected-tint: #fbe8ea;
+  --status-rejected-line: #f0c4c8;
+
+  --series-submitted: #00809e;
+  --series-completed: #3fa66b;
+
+  --radius: 10px;
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+  html {
+    @apply bg-paper font-sans text-ink;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    /* The sticky header covers the top of the page: scrolling to a field or link keeps it clear. */
+    scroll-padding-top: 6rem;
+  }
+  /* On phones the student tab bar covers the bottom too (WCAG 2.4.11, focus not obscured). */
+  @media (width < 48rem) {
+    html:has([data-tab-bar]) {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+  body {
+    @apply text-body;
+    font-feature-settings: "kern";
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 2px solid var(--petrol-700);
+    outline-offset: 2px;
+  }
+  /* On petrol, the focus ring is the signal colour (8.7:1). */
+  [data-surface="petrol"] :focus-visible {
+    outline-color: var(--signal);
+  }
+  /*
+   * <main tabIndex={-1}> is where the skip link lands. It is never reached with
+   * Tab, and a ring around the whole page would read as an error, so it has none.
+   */
+  main[tabindex="-1"]:focus {
+    outline: none;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  border-radius: var(--radius-button);
+  background: var(--petrol-900);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline-color: var(--signal);
+}
+
+/* The route track draws from the first stop to the current one, once. */
+@keyframes route-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes stop-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, currentColor 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px color-mix(in oklch, currentColor 0%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
