@@ -1,7 +1,7 @@
 # Module 02: Student & Staff Portal
 
 **Owner:** Member 2
-**Status:** Reserved. Member 2 uploads the 172 files of this module.
+**Status:** Uploaded. Member 2 uploads the 172 files of this module.
 
 ## Responsibilities
 
