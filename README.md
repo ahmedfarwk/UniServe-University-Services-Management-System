@@ -13,9 +13,9 @@ UniServe lets students submit university service requests online and follow them
 ```
 System/
 ├── assemble.mjs               joins the three modules into one runnable project
-├── 01-Core-System/            Member 1
-├── 02-Student-Staff-Portal/   Member 2
-└── 03-Admin-Portal/           Member 3
+├── 01-Core-System/            Ahmed Farouk
+├── 02-Student-Staff-Portal/   Abuelmagd
+└── 03-Admin-Portal/           Dalia Mostafa
 System Information/
 Diagrams/
 README.md
@@ -27,9 +27,9 @@ Each module folder keeps its files at the same paths they have in the running pr
 
 | Module | Owner | Responsibilities | Files |
 | --- | --- | --- | --- |
-| [01 Core System](System/01-Core-System/MODULE.md) | Member 1 (Ahmed Farouk) | Architecture and configuration; database, Prisma schema, migrations and seed data; sign-in, registration, sessions and security; shared permissions; shared components and page shells; scripts, test setup and shared documentation | 265 |
-| [02 Student & Staff Portal](System/02-Student-Staff-Portal/MODULE.md) | Member 2 | Student dashboard, services catalogue, request creation and tracking, request details, timeline and comments, notifications, staff queue and request processing, status display | 172 |
-| [03 Admin Portal](System/03-Admin-Portal/MODULE.md) | Member 3 | Admin overview and statistics, all-requests management, request assignment, user management, service management, audit history | 121 |
+| [01 Core System](System/01-Core-System/MODULE.md) | Ahmed Farouk | Architecture and configuration; database, Prisma schema, migrations and seed data; sign-in, registration, sessions and security; shared permissions; shared components and page shells; scripts, test setup and shared documentation | 265 |
+| [02 Student & Staff Portal](System/02-Student-Staff-Portal/MODULE.md) | Abuelmagd | Student dashboard, services catalogue, request creation and tracking, request details, timeline and comments, notifications, staff queue and request processing, status display | 172 |
+| [03 Admin Portal](System/03-Admin-Portal/MODULE.md) | Dalia Mostafa | Admin overview and statistics, all-requests management, request assignment, user management, service management, audit history | 121 |
 
 The modules depend on each other: the Student & Staff and Admin modules use the Core System's database, sign-in, permissions and shared components, and the Core System's page shell and design previews use parts of the other two. The application therefore runs only after all three modules are present and assembled.
 
@@ -58,4 +58,4 @@ Make code changes in the module folders of this repository, then assemble again.
 
 ## How it was built
 
-The application was developed by Ahmed Farouk with AI assistance (Claude), as recorded in the commit messages, and was then divided into these three modules so that each team member presents and maintains one part. The documents in `System Information/` and `Diagrams/` are the team's shared project documents.
+The application was developed by Ahmed Farouk with AI assistance (Claude), as recorded in the commit messages, and was then divided into these three modules, one for each team member. The documents in `System Information/` and `Diagrams/` are the team's shared project documents.

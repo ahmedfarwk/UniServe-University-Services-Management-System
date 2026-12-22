@@ -1,6 +1,6 @@
 # Module 01: Core System
 
-**Owner:** Member 1 (Ahmed Farouk)
+**Owner:** Ahmed Farouk
 **Status:** Uploaded (265 files, unchanged from reference commit `6d64796`)
 
 ## Responsibilities
