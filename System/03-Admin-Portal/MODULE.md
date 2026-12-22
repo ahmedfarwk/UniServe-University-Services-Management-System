@@ -1,7 +1,7 @@
 # Module 03: Admin Portal
 
-**Owner:** Member 3
-**Status:** Reserved. Member 3 uploads the 121 files of this module.
+**Owner:** Dalia Mostafa
+**Status:** Uploaded.
 
 ## Responsibilities
 
