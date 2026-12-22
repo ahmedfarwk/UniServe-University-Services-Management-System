@@ -8,7 +8,7 @@ UniServe lets students submit university service requests online and follow them
 | --- | --- |
 | [`System/`](System/) | The application's source, divided into three modules, plus the script that joins them |
 | [`System Information/`](System%20Information/) | Project overview, requirements specification, user stories and team |
-| [`Diagrams/`](Diagrams/) | Use case, class and entity-relationship diagrams |
+| [`Diagrams/`](Diagrams/) | Use case, class, sequence and entity-relationship diagrams |
 
 ```
 System/

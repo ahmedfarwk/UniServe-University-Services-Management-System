@@ -120,6 +120,25 @@ class Notification {
   + markAsRead()
 }
 
+class LoginAttempt {
+  - id: int
+  - kind: String
+  - identifier: String
+  - clientKey: String
+  - succeeded: Boolean
+  - createdAt: DateTime
+}
+
+class AuditEvent {
+  - id: int
+  - action: String
+  - actorId: String [0..1]
+  - targetId: String [0..1]
+  - clientKey: String
+  - detail: String [0..1]
+  - createdAt: DateTime
+}
+
 enum HistoryKind {
   Created
   StatusChanged

@@ -1,0 +1,28 @@
+@startuml
+title UniServe - Submit Service Request
+actor Student
+participant "Request Form" as UI
+participant "Request Action" as A
+participant "Request Service" as S
+database Database as DB
+
+Student -> UI : submit(title, description, location)
+UI -> A : createRequestAction(formData)
+A -> S : createRequest(studentId, serviceId, input)
+S -> DB : lockAndCheck(studentId, serviceId)
+DB --> S : student and service status
+alt student not allowed, service inactive or invalid input
+  S --> A : error(reason)
+  A --> UI : showError(reason)
+else duplicate request
+  S --> A : existing requestNumber
+  A --> UI : redirect(requestNumber)
+else valid request
+  S -> DB : insertRequest(data)
+  DB --> S : requestNumber
+  S -> DB : insertHistory(CREATED)
+  DB --> S : ok
+  S --> A : requestNumber
+  A --> UI : redirect(requestNumber)
+end
+@enduml
