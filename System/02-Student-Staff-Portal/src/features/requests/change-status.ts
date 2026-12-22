@@ -34,6 +34,23 @@ const STATUS_WORDS: Record<RequestStatus, string> = {
   REJECTED: "rejected",
 };
 
+/** The student's notification text for a status change. */
+function studentMessage(
+  to: RequestStatus,
+  actor: { role: string; fullName: string },
+  about: string,
+): string {
+  let message = `Your request ${about} was rejected. Open it to read why.`;
+  if (to === "COMPLETED") message = `Your request ${about} was completed.`;
+  if (to === "IN_PROGRESS") {
+    message =
+      actor.role === "ADMIN"
+        ? `Your request ${about} is now in progress.`
+        : `${actor.fullName} started work on your request ${about}.`;
+  }
+  return message;
+}
+
 /**
  * Changes a Request's status (US-09, US-10, SFR-11, SFR-12, design §6.1) in one transaction:
  * the request, its timeline row, the Notifications and an audit event are written together.
@@ -123,14 +140,7 @@ export async function changeRequestStatus(
     // Recipients (design §6.6): the student, and the assigned staff member when an admin made
     // the change. Nobody is told about their own action.
     const about = `${input.requestNumber}: “${request.title}”`;
-    const toStudent =
-      input.to === "IN_PROGRESS"
-        ? actor.role === "ADMIN"
-          ? `Your request ${about} is now in progress.`
-          : `${actor.fullName} started work on your request ${about}.`
-        : input.to === "COMPLETED"
-          ? `Your request ${about} was completed.`
-          : `Your request ${about} was rejected. Open it to read why.`;
+    const toStudent = studentMessage(input.to, actor, about);
     if (request.studentId !== actor.id) {
       await notify(tx, { userId: request.studentId, requestId: request.id, message: toStudent });
     }
